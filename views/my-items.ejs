@@ -1,7 +1,7 @@
 <%- include('partials/header', { pageTitle: 'My listings', market: true, current: 'my-items' }) %>
 <section class="app-page-content">
   <header class="app-page-head">
-    <div><p class="section-kicker">Seller workspace</p><h1>My listings</h1><p class="app-listing-count"><%= items.length %> <%= items.length === 1 ? 'listing' : 'listings' %></p></div>
+    <div><h1>My listings</h1><p class="app-listing-count"><%= items.length %> <%= items.length === 1 ? 'listing' : 'listings' %></p></div>
     <a href="/sell" class="app-btn app-btn-primary">+ New listing</a>
   </header>
   <% if (items.length === 0) { %>
@@ -10,9 +10,9 @@
     <div class="app-listing-list">
       <% items.forEach(function(item){ %>
         <article class="app-listing-row">
-          <a class="app-listing-thumb artwork art-<%= item.id % 4 %><%= item.image ? ' has-photo' : '' %>" href="/item/<%= item.id %>">
-            <% if (item.image) { %><img class="listing-photo" src="<%= item.image %>" alt="" loading="lazy" /><% } else { %><span class="artwork-mark" aria-hidden="true"></span><% } %>
-            <span class="artwork-category"><%= item.category %></span>
+          <a class="app-listing-thumb artwork<%= item.image ? ' has-photo' : '' %>" href="/item/<%= item.id %>">
+            <% if (item.image) { %><img class="listing-photo" src="<%= item.image %>" alt="" loading="lazy" /><% } %>
+            <% if (!item.image) { %><span class="no-photo">No photo</span><% } %>
           </a>
           <div class="app-listing-main">
             <div class="app-listing-info">

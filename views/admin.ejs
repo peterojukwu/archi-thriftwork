@@ -1,7 +1,7 @@
 <%- include('partials/header', { pageTitle: 'Admin', market: true, current: 'admin' }) %>
 <section class="app-page-content app-admin-page">
   <header class="app-page-head">
-    <div><p class="section-kicker">Marketplace management</p><h1>Admin dashboard</h1></div>
+    <div><h1>Admin dashboard</h1></div>
     <a href="/sell" class="app-btn app-btn-primary">+ Post an item</a>
   </header>
 
@@ -20,9 +20,9 @@
       <div class="app-moderation-list">
         <% pending.forEach(function(item){ %>
           <article class="app-moderation-row">
-            <a class="app-moderation-thumb artwork art-<%= item.id % 4 %><%= item.image ? ' has-photo' : '' %>" href="/item/<%= item.id %>">
-              <% if (item.image) { %><img class="listing-photo" src="<%= item.image %>" alt="" loading="lazy" /><% } else { %><span class="artwork-mark" aria-hidden="true"></span><% } %>
-              <span class="artwork-category"><%= item.category %></span>
+            <a class="app-moderation-thumb artwork<%= item.image ? ' has-photo' : '' %>" href="/item/<%= item.id %>">
+              <% if (item.image) { %><img class="listing-photo" src="<%= item.image %>" alt="" loading="lazy" /><% } %>
+              <% if (!item.image) { %><span class="no-photo">No photo</span><% } %>
             </a>
             <div class="app-moderation-info">
               <h3><a href="/item/<%= item.id %>"><%= item.title %></a></h3>

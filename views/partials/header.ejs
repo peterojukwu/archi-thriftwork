@@ -6,6 +6,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title><%= typeof pageTitle !== 'undefined' ? pageTitle + ' · ' : '' %>Archi Thrift</title>
   <meta name="description" content="Archi Thrift — buy and sell architecture student materials. Drafting tools, model-making supplies and more." />
+  <meta property="og:title" content="<%= typeof pageTitle !== 'undefined' ? pageTitle + ' · ' : '' %>Archi Thrift" />
+  <meta property="og:description" content="Browse freely. Sign in to message sellers on WhatsApp." />
+  <meta property="og:image" content="https://archi-thriftwork.vercel.app/logo.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="484" />
+  <meta property="og:image:height" content="267" />
   <link rel="icon" href="/logo.png" />
   <link rel="stylesheet" href="<%= useMarket ? '/css/marketplace.css' : '/css/styles.css' %>" />
   <% if (useMarket) { %><link rel="stylesheet" href="/css/app-pages.css" /><% } %>
@@ -34,7 +40,10 @@
         <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
       </button>
       <div class="header-menu" id="header-menu">
-        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">🌙</button>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.4A8.4 8.4 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"></path></svg>
+        </button>
         <% if (currentUser) { %>
           <span class="user-greeting">Hi, <%= currentUser.name.split(/\s+/)[0] %></span>
           <form action="/logout" method="post" class="inline"><button class="join-button" type="submit">Log out</button></form>
@@ -65,13 +74,16 @@
           <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
         </button>
         <div class="header-menu" id="header-menu">
-          <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">🌙</button>
+          <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
+            <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+            <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.4A8.4 8.4 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"></path></svg>
+          </button>
           <% if (currentUser) { %>
             <span class="user-greeting">Hi, <%= currentUser.name.split(/\s+/)[0] %></span>
             <form action="/logout" method="post" class="inline"><button class="join-button" type="submit">Log out</button></form>
           <% } else { %>
             <a href="/login" class="sign-in-link">Sign in</a>
-            <a href="/register" class="join-button">Create account</a>
+            <a href="/register" class="join-button">Join</a>
           <% } %>
         </div>
       </div>

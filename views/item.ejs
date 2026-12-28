@@ -1,19 +1,19 @@
 <%- include('partials/header', { pageTitle: item.title }) %>
 <% var owns = currentUser && (isAdmin || item.sellerId === currentUser.id); %>
 <section class="wrap detail">
-  <a class="back" href="/">← Back to listings</a>
+  <a class="back" href="/">Back to listings</a>
   <div class="detail-grid">
     <div class="detail-media">
       <% if (item.image) { %>
         <img src="<%= item.image %>" alt="<%= item.title %>" />
       <% } else { %>
-        <div class="ph ph-big"><%- catIcon(item.category) %></div>
+        <div class="no-photo no-photo-large">No photo</div>
       <% } %>
       <% if (item.status === 'sold') { %><span class="ribbon">SOLD</span><% } %>
     </div>
     <div class="detail-info">
-      <span class="card-cat"><%= item.category %></span>
       <h1><%= item.title %></h1>
+      <span class="card-cat"><%= item.category %></span>
       <div class="price big"><%= currency %><%= Number(item.price).toLocaleString() %></div>
       <ul class="meta">
         <li><strong>Location:</strong> <%= item.location || 'N/A' %></li>

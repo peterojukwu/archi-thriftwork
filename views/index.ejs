@@ -1,14 +1,10 @@
 <%- include('partials/header', { pageTitle: 'Browse materials' }) %>
 
 <section class="hero">
-  <video class="hero-video" autoplay muted loop playsinline aria-hidden="true" tabindex="-1">
-    <source src="/video/hero-bg.webm" type="video/webm" />
-  </video>
   <div class="wrap hero-inner">
     <div class="hero-copy">
-      <p class="eyebrow">Architecture student marketplace</p>
-      <h1>Buy &amp; sell studio materials — the thrifty way.</h1>
-      <p class="lede">Drafting tools, model-making supplies, books and more, listed by fellow students. Browse freely; enquire in one tap on WhatsApp.</p>
+      <h1>Buy and sell used studio materials</h1>
+      <p class="lede">Browse freely. Sign in to message sellers on WhatsApp.</p>
       <div class="hero-cta">
         <a href="#listings" class="btn btn-primary">Browse listings</a>
         <% if (currentUser) { %>
@@ -23,6 +19,7 @@
 
 <section id="listings" class="catalog">
   <div class="wrap">
+    <h2 class="catalog-title">Listings</h2>
     <form class="toolbar" id="catalogFilter" method="get" action="/#listings">
       <input class="search" type="search" name="q" value="<%= q %>" placeholder="Search listings…" />
       <select name="category" class="select">

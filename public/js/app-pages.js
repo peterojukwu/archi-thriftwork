@@ -15,6 +15,7 @@
   var conditionLabel = document.querySelector('[data-preview-condition-label]');
   var artwork = document.querySelector('[data-preview-art]');
   var image = document.querySelector('[data-preview-image]');
+  var noPhoto = artwork.querySelector('[data-preview-no-photo]');
   var currency = priceLabel ? priceLabel.getAttribute('data-currency') || '' : '';
   var objectUrl = null;
 
@@ -38,12 +39,14 @@
     if (!file || !file.type || file.type.indexOf('image/') !== 0) {
       image.removeAttribute('src');
       image.hidden = true;
+      noPhoto.hidden = false;
       artwork.classList.remove('has-photo');
       return;
     }
     objectUrl = URL.createObjectURL(file);
     image.src = objectUrl;
     image.hidden = false;
+    noPhoto.hidden = true;
     artwork.classList.add('has-photo');
   }
 

@@ -3,7 +3,7 @@
     <% if (item.image) { %>
       <img src="<%= item.image %>" alt="<%= item.title %>" loading="lazy" />
     <% } else { %>
-      <div class="ph ph-<%= item.category.replace(/[^a-z]/gi,'').toLowerCase() %>"><%- catIcon(item.category) %></div>
+      <span class="no-photo">No photo</span>
     <% } %>
     <% if (item.status === 'sold') { %>
       <span class="status status-sold">Sold</span>
@@ -14,7 +14,7 @@
   <div class="card-body">
     <span class="card-cat"><%= item.category %></span>
     <h3><a href="/item/<%= item.id %>"><%= item.title %></a></h3>
-    <p class="card-loc">📍 <%= item.location || 'Location N/A' %></p>
+    <p class="card-loc"><%= item.location || 'Location N/A' %></p>
     <div class="card-foot">
       <span class="price"><%= currency %><%= Number(item.price).toLocaleString() %></span>
       <span class="muted small">by <%= item.sellerName %></span>

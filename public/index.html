@@ -3,9 +3,15 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" id="theme-color" content="#f6f3ed" />
-  <meta name="description" content="Browse and exchange architecture studio materials on Archi Thrift." />
-  <title>Archi Thrift | Studio Marketplace</title>
+  <meta name="theme-color" id="theme-color" content="#f5f6f8" />
+  <meta name="description" content="Browse freely. Sign in to message sellers on WhatsApp." />
+  <meta property="og:title" content="Archi Thrift | Buy and sell used studio materials" />
+  <meta property="og:description" content="Browse freely. Sign in to message sellers on WhatsApp." />
+  <meta property="og:image" content="https://archi-thriftwork.vercel.app/logo.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="484" />
+  <meta property="og:image:height" content="267" />
+  <title>Archi Thrift | Buy and sell used studio materials</title>
   <link rel="icon" href="/logo.png" />
   <link rel="stylesheet" href="/css/marketplace.css" />
   <script src="/js/marketplace.js" defer></script>
@@ -25,36 +31,32 @@
         <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
       </button>
       <div class="header-menu" id="header-menu">
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">🌙</button>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.4A8.4 8.4 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"></path></svg>
+        </button>
         <button class="sign-in-link" type="button" data-auth-open data-auth-mode="login" data-auth-reason="signin">Sign in</button>
-        <button class="join-button" type="button" data-auth-open data-auth-mode="register" data-auth-reason="register">Create account</button>
+        <button class="join-button" type="button" data-auth-open data-auth-mode="register" data-auth-reason="register">Join</button>
       </div>
     </div>
   </header>
 
   <main>
     <section class="market-hero" aria-labelledby="hero-title">
-      <video class="hero-video" autoplay muted loop playsinline aria-hidden="true" tabindex="-1">
-        <source src="/video/hero-bg.webm" type="video/webm" />
-      </video>
-      <div class="hero-overlay"></div>
       <div class="hero-content">
-        <p class="hero-kicker">Architecture student marketplace</p>
-        <h1 id="hero-title">Buy &amp; sell studio materials — the thrifty way.</h1>
-        <p>Drafting tools, model-making supplies, books and more, listed by fellow students. Browse freely; enquire in one tap on WhatsApp.</p>
+        <h1 id="hero-title">Buy and sell used studio materials</h1>
+        <p>Browse freely. Sign in to message sellers on WhatsApp.</p>
         <div class="hero-actions">
-          <a class="hero-button hero-button-light" href="#listings">Browse listings <span aria-hidden="true">&#8595;</span></a>
-          <button class="hero-button hero-button-outline" type="button" data-auth-open data-auth-mode="register" data-auth-reason="sell">Sell an item <span aria-hidden="true">&#8594;</span></button>
+          <a class="hero-button hero-button-light" href="#listings">Browse listings</a>
+          <button class="hero-button hero-button-outline" type="button" data-auth-open data-auth-mode="register" data-auth-reason="sell">Sell an item</button>
         </div>
       </div>
-      <p class="hero-index">Archi Thrift <span>·</span> Lagos &amp; beyond</p>
     </section>
 
     <section class="catalog-section" id="listings" aria-labelledby="catalog-title">
       <div class="catalog-heading">
         <div>
-          <p class="section-kicker">From one studio to another</p>
-          <h2 id="catalog-title">On the worktable</h2>
+          <h2 id="catalog-title">Listings</h2>
         </div>
         <p class="catalog-count" id="catalog-count" aria-live="polite">Loading…</p>
       </div>
@@ -87,8 +89,7 @@
 
   <footer class="site-footer">
     <a class="footer-brand" href="/">Archi Thrift</a>
-    <span>Pass it on. Make something new.</span>
-    <button type="button" data-auth-open data-auth-mode="register" data-auth-reason="register">Join the exchange <span aria-hidden="true">&#8594;</span></button>
+    <button type="button" data-auth-open data-auth-mode="register" data-auth-reason="register">Join</button>
   </footer>
 
   <dialog class="modal listing-modal" id="listing-dialog" aria-labelledby="listing-title">
@@ -99,7 +100,6 @@
   <dialog class="modal auth-modal" id="auth-dialog" aria-labelledby="auth-title">
     <button class="modal-close" type="button" data-close-dialog aria-label="Close account dialog">&times;</button>
     <div class="auth-modal-header">
-      <p class="section-kicker">Archi Thrift account</p>
       <h2 id="auth-title">Welcome back</h2>
       <p id="auth-description">Sign in to your account.</p>
     </div>
@@ -111,7 +111,7 @@
       <form id="login-form" novalidate>
         <label class="field"><span>Email address</span><input name="email" type="email" autocomplete="email" placeholder="you@university.edu" required /></label>
         <label class="field"><span>Password</span><input name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required minlength="8" /></label>
-        <button class="submit-button" type="submit">Sign in <span aria-hidden="true">&#8594;</span></button>
+        <button class="submit-button" type="submit">Sign in</button>
       </form>
     </section>
     <section class="auth-panel" id="register-panel" role="tabpanel" aria-labelledby="register-tab" hidden>
@@ -123,7 +123,7 @@
           <label class="field"><span>Password</span><input name="password" type="password" autocomplete="new-password" placeholder="8 characters minimum" required minlength="8" /></label>
         </div>
         <label class="field"><span>Confirm password</span><input name="confirm" type="password" autocomplete="new-password" placeholder="Enter it again" required minlength="8" /></label>
-        <button class="submit-button" type="submit">Create account <span aria-hidden="true">&#8594;</span></button>
+        <button class="submit-button" type="submit">Create account</button>
       </form>
     </section>
     <p class="form-message" id="form-message" role="status" aria-live="polite" hidden></p>
