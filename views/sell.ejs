@@ -42,11 +42,11 @@
     <article class="listing-card app-preview-card">
       <div class="artwork" data-preview-art>
         <img class="listing-photo" data-preview-image alt="" hidden />
-        <span class="no-photo" data-preview-no-photo>No photo</span>
+        <span class="no-photo">No photo</span>
       </div>
       <div class="listing-info">
-        <p class="listing-category" data-preview-category-label>Category</p>
         <div class="listing-title-row"><h3 data-preview-title-label>Listing title</h3><span class="listing-price" data-currency="<%= currency %>" data-preview-price-label><%= currency %>0</span></div>
+        <p class="listing-category" data-preview-category-label>Category</p>
         <p class="listing-meta"><span data-preview-condition-label><%= form.condition || 'New' %></span><span aria-hidden="true">·</span><span data-preview-location-label><%= form.location || 'Location' %></span></p>
         <div class="listing-bottom"><span class="seller-name"><%= currentUser.name %></span><span class="text-action">Preview</span></div>
       </div>

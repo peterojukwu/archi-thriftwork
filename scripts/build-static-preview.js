@@ -16,27 +16,12 @@ const cfg = {
   CATEGORIES: categories,
 };
 
-const categoryIcons = {
-  'Drafting tools': '<path d="M22 46l10-28 10 28" /><path d="M26 36h12" />',
-  'Model-making': '<rect x="16" y="20" width="32" height="24" rx="2"/><path d="M16 28h32"/>',
-  'Cutting tools': '<path d="M18 44l22-22 6 6-22 22z"/><path d="M18 44l-2 6 6-2"/>',
-  'Paper & media': '<rect x="20" y="14" width="24" height="34" rx="2"/><path d="M26 24h12M26 30h12M26 36h8"/>',
-  'Adhesives & finishing': '<path d="M27 16h10v8H27z"/><path d="M25 24h14v22a3 3 0 0 1-3 3H28a3 3 0 0 1-3-3z"/>',
-  'Books & references': '<path d="M16 18h14a4 4 0 0 1 4 4v24a4 4 0 0 0-4-4H16z"/><path d="M48 18H34a4 4 0 0 0-4 4v24a4 4 0 0 1 4-4h14z"/>',
-  'Software & licenses': '<rect x="16" y="18" width="32" height="22" rx="2"/><path d="M24 46h16M32 40v6"/>',
-  'Other': '<circle cx="32" cy="32" r="14"/><path d="M32 24v16M24 32h16"/>',
-};
-
 const locals = {
   currentUser: null,
   isAdmin: false,
   cfg,
   currency: cfg.CURRENCY,
   flash: null,
-  catIcon: category => {
-    const inner = categoryIcons[category] || categoryIcons.Other;
-    return `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
-  },
   fmtDate: ts => ts ? new Date(ts).toLocaleString('en-GB', {
     day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit',
   }) : '',

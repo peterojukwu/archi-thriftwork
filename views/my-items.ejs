@@ -11,8 +11,7 @@
       <% items.forEach(function(item){ %>
         <article class="app-listing-row">
           <a class="app-listing-thumb artwork<%= item.image ? ' has-photo' : '' %>" href="/item/<%= item.id %>">
-            <% if (item.image) { %><img class="listing-photo" src="<%= item.image %>" alt="" loading="lazy" /><% } %>
-            <% if (!item.image) { %><span class="no-photo">No photo</span><% } %>
+            <% if (item.image) { %><img class="listing-photo" src="<%= item.image %>" alt="" loading="lazy" /><% } else { %><span class="no-photo">No photo</span><% } %>
           </a>
           <div class="app-listing-main">
             <div class="app-listing-info">

@@ -180,16 +180,15 @@
     grid.innerHTML = matches.map(function (entry) {
       var item = entry.item;
       var image = safeImageUrl(item.image);
-      var photo = image
-        ? '<img class="listing-photo" src="' + escapeHtml(image) + '" alt="" loading="lazy">'
-        : '<span class="no-photo">No photo</span>';
+      var photo = image ? '<img class="listing-photo" src="' + escapeHtml(image) + '" alt="" loading="lazy">' : '<span class="no-photo">No photo</span>';
       var status = item.status === 'sold' ? '<span class="listing-badge">Sold</span>' : '';
       return '<article class="listing-card">' +
         '<button class="artwork' + (image ? ' has-photo' : '') + '" type="button" data-view-listing="' + entry.index + '" aria-label="View ' + escapeHtml(item.title) + ' details">' +
           photo + status +
         '</button>' +
-        '<div class="listing-info"><p class="listing-category">' + escapeHtml(item.category) + '</p><div class="listing-title-row"><h3>' + escapeHtml(item.title) + '</h3><span class="listing-price">' + formatPrice(item.price) + '</span></div>' +
-        '<p class="listing-meta"><span class="listing-location">' + escapeHtml(item.location) + '</span><span class="listing-condition">' + escapeHtml(item.condition) + '</span></p>' +
+        '<div class="listing-info"><div class="listing-title-row"><h3>' + escapeHtml(item.title) + '</h3><span class="listing-price">' + formatPrice(item.price) + '</span></div>' +
+        '<p class="listing-category">' + escapeHtml(item.category) + '</p>' +
+        '<p class="listing-meta">' + escapeHtml(item.condition) + '<span aria-hidden="true">·</span>' + escapeHtml(item.location) + '</p>' +
         '<div class="listing-bottom"><span class="seller-name">by ' + escapeHtml(item.seller) + '</span><button class="text-action" type="button" data-view-listing="' + entry.index + '">View details</button></div></div></article>';
     }).join('');
   }
@@ -226,13 +225,10 @@
     var item = listings[index];
     if (!item) return;
     var image = safeImageUrl(item.image);
-    var photo = image
-      ? '<img class="listing-photo" src="' + escapeHtml(image) + '" alt="' + escapeHtml(item.title) + '">'
-      : '<span class="no-photo">No photo</span>';
+    var photo = image ? '<img class="listing-photo" src="' + escapeHtml(image) + '" alt="' + escapeHtml(item.title) + '">' : '<span class="no-photo">No photo</span>';
     listingDetail.innerHTML = '<div class="listing-detail"><div class="detail-artwork' + (image ? ' has-photo' : '') + '">' + photo + '</div>' +
       '<div class="detail-copy"><h2 id="listing-title">' + escapeHtml(item.title) + '</h2>' +
-      '<p class="detail-category">' + escapeHtml(item.category) + (item.status === 'sold' ? ' · Sold' : '') + '</p>' +
-      '<p class="detail-price">' + formatPrice(item.price) + '</p>' +
+      '<p class="detail-category">' + escapeHtml(item.category) + (item.status === 'sold' ? ' · Sold' : '') + '</p><p class="detail-price">' + formatPrice(item.price) + '</p>' +
       '<p class="detail-description">' + escapeHtml(item.description) + '</p>' +
       '<dl class="detail-facts"><div><dt>Condition</dt><dd>' + escapeHtml(item.condition) + '</dd></div><div><dt>Pickup</dt><dd>' + escapeHtml(item.location) + '</dd></div><div><dt>Listed by</dt><dd>' + escapeHtml(item.seller) + '</dd></div></dl>' +
       (item.status === 'sold' ? '<p class="sold-message">This listing has been marked sold.</p>' : '<button class="submit-button contact-button" type="button" data-protected-action="contact" data-listing-id="' + Number(item.id) + '">Contact seller</button>') + '</div></div>';
