@@ -178,7 +178,9 @@ img{max-width:100%;display:block}
 .legacy-header .main-nav{display:flex;height:100%;align-items:center;gap:26px;margin:0;font-size:13px}
 .legacy-header .main-nav a,.legacy-header .sign-in-link{border:0;background:none;color:var(--muted);cursor:pointer;font-size:13px;text-decoration:none}
 .legacy-header .main-nav a:hover,.legacy-header .sign-in-link:hover{color:var(--burgundy)}
-.legacy-header .header-actions{gap:17px}
+.legacy-header .header-actions{position:relative;gap:17px}
+.legacy-header .header-menu{display:flex;align-items:center;gap:17px}
+.legacy-header .header-menu-toggle{display:none}
 .legacy-header .user-greeting{color:var(--muted);font-size:12px;white-space:nowrap}
 .legacy-header .inline{display:inline;margin:0}
 .legacy-header .theme-toggle{width:36px;height:36px;flex:0 0 36px;font-size:15px}
@@ -194,8 +196,14 @@ img{max-width:100%;display:block}
   .legacy-header .brand span{display:none}
   .legacy-header .brand img{width:34px;height:34px}
   .legacy-header .main-nav{gap:12px}
-  .legacy-header .header-actions{gap:8px}
-  .legacy-header .theme-toggle{width:30px;height:30px;flex-basis:30px}
+  .legacy-header .header-actions{gap:0}
+  .legacy-header .header-menu-toggle{display:flex;width:44px;height:44px;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink);cursor:pointer}
+  .legacy-header .header-menu-toggle span{display:block;width:18px;height:2px;border-radius:2px;background:currentColor}
+  .legacy-header .header-menu{display:none;position:absolute;top:calc(100% + 10px);right:0;z-index:10;min-width:190px;flex-direction:column;align-items:stretch;gap:8px;border:1px solid var(--line);border-radius:6px;padding:12px;background:var(--card);box-shadow:0 12px 28px rgba(0,0,0,.18)}
+  .legacy-header .header-menu.is-open{display:flex}
+  .legacy-header .header-menu .theme-toggle{width:44px;height:44px;flex-basis:44px;align-self:flex-start}
+  .legacy-header .header-menu .sign-in-link{display:flex;min-height:44px;align-items:center;padding:0 10px;text-align:left}
+  .legacy-header .header-menu .join-button{min-height:44px;justify-content:center;font-size:12px}
   .legacy-header .join-button{min-height:34px;padding:0 10px;font-size:10px}
 }
 

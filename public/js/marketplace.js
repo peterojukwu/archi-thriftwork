@@ -20,7 +20,30 @@
   var authDescription = document.getElementById('auth-description');
   var authMessage = document.getElementById('form-message');
   var headerActions = document.getElementById('header-actions');
+  var headerMenu = document.getElementById('header-menu');
   var mainNav = document.getElementById('main-nav');
+
+  var headerMenuToggle = headerActions.querySelector('.header-menu-toggle');
+  function closeHeaderMenu() {
+    headerMenu.classList.remove('is-open');
+    headerMenuToggle.setAttribute('aria-expanded', 'false');
+    headerMenuToggle.setAttribute('aria-label', 'Open account menu');
+  }
+  headerMenuToggle.addEventListener('click', function () {
+    var isOpen = headerMenu.classList.toggle('is-open');
+    headerMenuToggle.setAttribute('aria-expanded', String(isOpen));
+    headerMenuToggle.setAttribute('aria-label', isOpen ? 'Close account menu' : 'Open account menu');
+  });
+  headerMenu.addEventListener('click', function (event) {
+    if (event.target.closest('button:not(.theme-toggle), a')) closeHeaderMenu();
+  });
+  document.addEventListener('click', function (event) {
+    if (!headerActions.contains(event.target)) closeHeaderMenu();
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') closeHeaderMenu();
+  });
+  window.matchMedia('(min-width: 481px)').addEventListener('change', closeHeaderMenu);
 
   function applyTheme(theme) {
     var dark = theme === 'dark';
@@ -98,7 +121,7 @@
 
   function updateHeader(user) {
     currentUser = user || null;
-    headerActions.querySelectorAll('.user-greeting, .user-items-link, [data-signout], .sign-in-link, .join-button').forEach(function (element) {
+    headerMenu.querySelectorAll('.user-greeting, .user-items-link, [data-signout], .sign-in-link, .join-button').forEach(function (element) {
       element.remove();
     });
     mainNav.querySelectorAll('[data-user-nav]').forEach(function (element) {
@@ -131,10 +154,10 @@
       } else {
         mainNav.append(listingsLink);
       }
-      headerActions.append(greeting, signOut);
+      headerMenu.append(greeting, signOut);
       if (sellButton) sellButton.textContent = 'Sell an item';
     } else {
-      headerActions.append(
+      headerMenu.append(
         createAuthButton('login', 'signin', 'Sign in', 'sign-in-link'),
         createAuthButton('register', 'register', 'Create account', 'join-button'),
       );

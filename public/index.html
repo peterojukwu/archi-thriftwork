@@ -21,9 +21,14 @@
       <button class="nav-link" type="button" data-auth-open data-auth-mode="register" data-auth-reason="sell">Sell an item</button>
     </nav>
     <div class="header-actions" id="header-actions">
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">🌙</button>
-      <button class="sign-in-link" type="button" data-auth-open data-auth-mode="login" data-auth-reason="signin">Sign in</button>
-      <button class="join-button" type="button" data-auth-open data-auth-mode="register" data-auth-reason="register">Create account</button>
+      <button class="header-menu-toggle" type="button" aria-label="Open account menu" aria-expanded="false" aria-controls="header-menu">
+        <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+      </button>
+      <div class="header-menu" id="header-menu">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">🌙</button>
+        <button class="sign-in-link" type="button" data-auth-open data-auth-mode="login" data-auth-reason="signin">Sign in</button>
+        <button class="join-button" type="button" data-auth-open data-auth-mode="register" data-auth-reason="register">Create account</button>
+      </div>
     </div>
   </header>
 

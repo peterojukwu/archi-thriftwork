@@ -18,6 +18,31 @@
 
   // Wire up the toggle button and confirm-on-submit forms once the DOM is ready.
   document.addEventListener('DOMContentLoaded', function () {
+    var menu = document.getElementById('header-menu');
+    var menuToggle = document.querySelector('.header-menu-toggle');
+    if (menu && menuToggle) {
+      var closeMenu = function () {
+        menu.classList.remove('is-open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Open account menu');
+      };
+      menuToggle.addEventListener('click', function () {
+        var isOpen = menu.classList.toggle('is-open');
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+        menuToggle.setAttribute('aria-label', isOpen ? 'Close account menu' : 'Open account menu');
+      });
+      menu.addEventListener('click', function (event) {
+        if (event.target.closest('a, button:not(.theme-toggle), form')) closeMenu();
+      });
+      document.addEventListener('click', function (event) {
+        if (!menu.contains(event.target) && !menuToggle.contains(event.target)) closeMenu();
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') closeMenu();
+      });
+      window.matchMedia('(min-width: 481px)').addEventListener('change', closeMenu);
+    }
+
     var btn = document.getElementById('themeToggle');
     if (btn) {
       var sync = function () {
